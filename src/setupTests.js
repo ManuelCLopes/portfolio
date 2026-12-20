@@ -3,7 +3,8 @@ import '@testing-library/jest-dom/vitest';
 
 // jsdom does not implement SVG geometry APIs; the timeline trail animation
 // measures its path with getTotalLength, which real browsers provide.
-if (typeof SVGPathElement !== 'undefined') {
-  SVGPathElement.prototype.getTotalLength ??= () => 0;
-  SVGPathElement.prototype.getPointAtLength ??= () => ({ x: 0, y: 0 });
+const svgProto = window.SVGPathElement?.prototype ?? window.SVGElement?.prototype;
+if (svgProto && typeof svgProto.getTotalLength !== 'function') {
+  svgProto.getTotalLength = () => 0;
+  svgProto.getPointAtLength = () => ({ x: 0, y: 0 });
 }
