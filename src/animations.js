@@ -161,6 +161,7 @@ export function choreograph(root, persona, { onProgress } = {}) {
       svg.setAttribute('viewBox', `0 0 56 ${H}`);
       walked.setAttribute('d', d); ahead.setAttribute('d', d);
       dot.setAttribute('cx', '28'); dot.setAttribute('cy', '6');
+      if (typeof walked.getTotalLength !== 'function' || typeof svg.getCTM !== 'function') return; // no SVG geometry (e.g. jsdom): skip the trail
       const len = walked.getTotalLength();
       gsap.set(walked, { strokeDasharray: len, strokeDashoffset: len });
       gsap.set(dot, { x: 0, y: 0 });
