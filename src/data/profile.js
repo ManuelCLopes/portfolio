@@ -43,7 +43,7 @@ export const projects = [
     name: 'Competitor Watcher',
     github: 'https://github.com/ManuelCLopes/radar',
     repoPublic: true,
-    demo: 'https://competitorwatcher.pt',
+    demo: 'https://radar-ten-iota.vercel.app',
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Google Places', 'OpenAI'],
     featured: true,
     description: 'AI-powered local competitor analysis platform. Businesses register, see nearby competitors from Google Places data, and get AI-driven reports to stay ahead.',
